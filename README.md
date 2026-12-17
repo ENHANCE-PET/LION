@@ -1,8 +1,10 @@
-<a href="https://raw.githubusercontent.com/ENHANCE-PET/LION/main/Images/LION.mp4"><img src="Images/LION-cover.jpg" width="100%" alt="DIGITX presents LION. Tumor segmentation for PET. Watch the 42-second film."></a>
+https://github.com/user-attachments/assets/70caf777-72e0-444d-8928-2e3c36769ffd
+
+[▶ Play LION · 0:42](https://github.com/user-attachments/assets/70caf777-72e0-444d-8928-2e3c36769ffd) · [Download high-quality MP4](https://raw.githubusercontent.com/ENHANCE-PET/LION/main/Images/LION.mp4)
 
 **LION finds and outlines tumors in FDG and PSMA PET scans.** It runs on a **CPU**, an **NVIDIA GPU** (CUDA) or an **Apple silicon GPU** (MPS). Both models use PET alone.
 
-[Install](#install-with-python) · [Docker](docs/usage.md#docker) · [Coding agents](docs/usage.md#coding-agents-and-tests) · [Models](docs/usage.md#models) · [Film · 42 s](https://raw.githubusercontent.com/ENHANCE-PET/LION/main/Images/LION.mp4) · [Python API](docs/usage.md#python-api) · [Upgrading](docs/usage.md#upgrading) · [Citations](#citations)
+[Install](#install-with-python) · [Docker](docs/usage.md#docker) · [Coding agents](docs/usage.md#coding-agents-and-tests) · [Models](docs/usage.md#models) · [Python API](docs/usage.md#python-api) · [Upgrading](docs/usage.md#upgrading) · [Citations](#citations)
 
 ## Install with Python
 
