@@ -1,8 +1,8 @@
-<a href="Images/LION.mp4"><img src="Images/LION-cover.jpg" width="100%" alt="DIGITX presents LION. Tumor segmentation for PET. Watch the 42-second film."></a>
+<a href="https://raw.githubusercontent.com/ENHANCE-PET/LION/main/Images/LION.mp4"><img src="Images/LION-cover.jpg" width="100%" alt="DIGITX presents LION. Tumor segmentation for PET. Watch the 42-second film."></a>
 
 **LION finds and outlines tumors in FDG and PSMA PET scans.** It runs on a **CPU**, an **NVIDIA GPU** (CUDA) or an **Apple silicon GPU** (MPS). Both models use PET alone.
 
-[Install](#install-with-python) · [Docker](docs/usage.md#docker) · [Coding agents](docs/usage.md#coding-agents-and-tests) · [Models](docs/usage.md#models) · [3D tour](#fdg-and-psma-pet-in-3d) · [Python API](docs/usage.md#python-api) · [Upgrading](docs/usage.md#upgrading) · [Citations](#citations)
+[Install](#install-with-python) · [Docker](docs/usage.md#docker) · [Coding agents](docs/usage.md#coding-agents-and-tests) · [Models](docs/usage.md#models) · [Film · 42 s](https://raw.githubusercontent.com/ENHANCE-PET/LION/main/Images/LION.mp4) · [Python API](docs/usage.md#python-api) · [Upgrading](docs/usage.md#upgrading) · [Citations](#citations)
 
 ## Install with Python
 
@@ -54,16 +54,16 @@ For a single scan, look for `Subjects queued: 1`. Open the new `lionz-<timestamp
 
 Add `-g` to save a rotating preview alongside the mask. LION is for research use. Review predictions against the source images.
 
-## FDG and PSMA PET in 3D
+## Compare FDG and PSMA predictions
 
-**One person. Two tracers.** The film shows each PET scan on its own before LION’s predicted mask appears in coral. The two volumes come from different tracers and do not measure progression.
+**One person. Two tracers.** The coral masks show where LION predicted tumor on each PET scan. The difference in predicted volume between FDG and PSMA does not measure progression.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="Images/paired.jpg">
   <img src="Images/paired.webp" width="100%" alt="Two PET projections of the same participant. Predicted volumes are 174.2 mL on FDG and 252.0 mL on PSMA.">
 </picture>
 
-[**Full film** · 42 seconds, 48 fps](Images/LION.mp4) · [Still image](Images/paired.jpg) · [Scan credits and rendering notes](docs/film.md)
+[Still image](Images/paired.jpg) · [Scan credits and rendering notes](docs/film.md)
 
 ## Explore LION
 
