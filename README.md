@@ -1,312 +1,99 @@
-<div align="center">
-  <img src="/Images/lion.png" alt="LION" width="100%"/>
-  <h1>LION</h1>
-  <p>Fully automated tumor segmentation for FDG and PSMA PET scans</p>
-</div>
+<a href="https://raw.githubusercontent.com/ENHANCE-PET/LION/main/Images/LION.mp4"><img src="Images/LION-cover.jpg" width="100%" alt="DIGITX presents LION. Tumor segmentation for PET. Watch the 42-second film."></a>
 
-<p align="center">
-  <a href="https://pypi.org/project/lionz/"><img alt="PyPI" src="https://img.shields.io/pypi/v/lionz.svg?label=PyPI&style=flat-square&logo=python&logoColor=white&color=E87461"></a>
-  <a href="https://zenodo.org/badge/latestdoi/685935027"><img alt="DOI" src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.12626789-B5A89A?style=flat-square&labelColor=282a36&logo=zenodo&logoColor=white"></a>
-  <a href="https://www.python.org/downloads/"><img alt="Python" src="https://img.shields.io/badge/Python-3.11%2B-E87461?style=flat-square&logo=python&logoColor=white"></a>
-  <a href="https://www.apache.org/licenses/LICENSE-2.0"><img alt="License" src="https://img.shields.io/badge/License-Apache--2.0-B5A89A?style=flat-square&logo=apache&logoColor=white"></a>
-  <a href="https://pepy.tech/project/lionz"><img alt="Downloads" src="https://img.shields.io/pepy/dt/lionz?style=flat-square&color=E87461&label=Downloads"></a>
-  <a href="https://pypistats.org/packages/lionz"><img alt="Monthly" src="https://img.shields.io/pypi/dm/lionz?style=flat-square&color=B5A89A&label=Monthly"></a>
-</p>
+**LION finds and outlines tumors in FDG and PSMA PET scans.** It runs on a **CPU**, an **NVIDIA GPU** (CUDA) or an **Apple silicon GPU** (MPS). Both models use PET alone.
 
-## Quick Start
+[Install](#install-with-python) · [Docker](docs/usage.md#docker) · [Coding agents](docs/usage.md#coding-agents-and-tests) · [Models](docs/usage.md#models) · [Film · 42 s](https://raw.githubusercontent.com/ENHANCE-PET/LION/main/Images/LION.mp4) · [Python API](docs/usage.md#python-api) · [Upgrading](docs/usage.md#upgrading) · [Citations](#citations)
 
-```bash
-python -m venv lion-env
-source lion-env/bin/activate        # macOS / Linux
-lion-env\Scripts\activate           # Windows
+## Install with Python
 
-pip install lionz
-lionz -d /path/to/data -m fdg
-```
+**One scan is enough to get started.** Use [Python 3.12](https://www.python.org/downloads/) and a working copy of a PET scan. LION 1.1.0 supports Python 3.11–3.13. The first prediction downloads and verifies the selected model. [Check your NVIDIA driver](docs/usage.md#nvidia) before installing on a GPU server.
 
-That's it. Models download automatically on first run.
+### macOS and Linux
 
-## Requirements
-
-- Python 3.11+
-- 32GB RAM recommended
-- GPU optional (NVIDIA CUDA or Apple Silicon MPS) - CPU works but slower
-
-## Installation
-
-> **We recommend installing LION in a virtual environment to avoid dependency conflicts.**
-
-### Using uv (recommended)
-
-[uv](https://docs.astral.sh/uv/) is a fast Python package manager that handles virtual environments automatically.
-
-```bash
-# Install uv if you don't have it
-curl -LsSf https://astral.sh/uv/install.sh | sh   # macOS/Linux
-powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"  # Windows
-```
-
-**Install from PyPI:**
-```bash
-uv venv lion-env
-```
-
-```bash
-# Activate the environment
-source lion-env/bin/activate        # macOS / Linux
-lion-env\Scripts\activate           # Windows
-```
-
-```bash
-uv pip install lionz
-```
-
-**Install from source:**
-```bash
-git clone https://github.com/ENHANCE-PET/LION.git
-cd LION
-uv sync
-```
-
-### Using pip + venv
-
-```bash
-python -m venv lion-env
-```
-
-```bash
-# Activate the environment
-source lion-env/bin/activate        # macOS / Linux
-lion-env\Scripts\activate           # Windows
-```
-
-```bash
-python -m pip install lionz
-```
-
-### Docker with NVIDIA GPUs
-
-The LION Docker image targets CUDA 12.6. Use NVIDIA driver
-560.28.03 or newer on Linux as the full CUDA 12.6 baseline. The host supplies the NVIDIA driver; it is not
-installed inside the container. Locked `uv` installations on Linux and Windows
-use the official PyTorch CUDA 12.6 index. Plain `pip install lionz` uses PyPI's
-Torch build, which currently targets CUDA 13.0 on Linux and needs a compatible
-580-series driver. To select CUDA 12.6 with pip, install the matching runtime first:
-
-```bash
-python -m pip install "torch==2.13.0" "torchvision==0.28.0" --index-url https://download.pytorch.org/whl/cu126
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
 python -m pip install "lionz==1.1.0"
+lionz --help
 ```
 
-CUDA 12.6's driver guidance is in the [NVIDIA release notes](https://docs.nvidia.com/cuda/archive/12.6.0/cuda-toolkit-release-notes/index.html).
-The [official PyTorch installation matrix](https://pytorch.org/get-started/previous-versions/#v2130)
-lists this patched CUDA 12.6 runtime. GPU inference must be validated on the target
-hardware before promoting a Docker candidate. NVIDIA also documents limited
-CUDA 12.x minor-version compatibility on older drivers; this is not the validated
-LION deployment baseline.
+<details>
+<summary><strong>Windows PowerShell</strong></summary>
 
-When upgrading an existing model cache, run once with a writable model volume so
-LION can fetch and verify the pinned archive. The updated cache can then be mounted
-read-only. Failed verification or installation preserves the previous cache and
-raises an error.
-
-```bash
-docker run --rm --gpus all --shm-size=2g \
-  -v /path/to/data:/shared \
-  -v lionz-models:/usr/local/models \
-  lalithshiyam/lionz:1.1.0 \
-  -d /shared -m psma
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install "lionz==1.1.0"
+.\.venv\Scripts\lionz.exe --help
 ```
 
-LION stores downloaded models under
-`/usr/local/models/nnunet_trained_models`, so the model volume persists across
-container runs.
+Use `.\.venv\Scripts\lionz.exe` in place of `lionz` in the commands below.
 
-On a Slurm cluster with Singularity:
+</details>
 
-```bash
-singularity exec --nv \
-  --bind /path/to/data:/shared \
-  --bind /path/to/models:/usr/local/models \
-  docker://lalithshiyam/lionz:1.1.0 \
-  lionz -d /shared -m psma
-```
+The help screen confirms the installation. LION checks for CUDA, MPS and CPU in that order. [Usage telemetry is on by default. You can turn it off before your first run.](docs/usage.md#telemetry)
 
-## Input Data Structure
+**Using a coding agent?** Follow the [installation and test checklist](docs/usage.md#coding-agents-and-tests) to verify a checkout without patient data.
 
-LION runs on PET input only. CT is not required for the current FDG and PSMA models.
+### Run your first scan
 
-```
-data/
-├── patient_001/
-│   └── PT_scan.nii.gz      # PET file with PT_ or PT- prefix
-├── patient_002/
-│   └── PT_scan.nii.gz
-└── patient_003/
-    └── PT_scan.nii.gz
-```
+Put one PET volume in its own case folder. Name the file `PT_scan.nii.gz` and choose the row for your tracer. Run the command from the folder containing `data`.
 
-**Rules:**
-- One folder per subject
-- PET files must start with `PT_` or `PT-`
-- CT files are not needed and are ignored by the current segmentation models
-- Supports `.nii` and `.nii.gz`
-- PET DICOM folders are also supported; modality is auto-detected from tags
+| Tracer | Example file | Command |
+| --- | --- | --- |
+| ¹⁸F-FDG | `data/fdg/case-20/PT_scan.nii.gz` | `lionz -d ./data/fdg -m fdg` |
+| ⁶⁸Ga-PSMA or ¹⁸F-PSMA | `data/psma/case-20/PT_scan.nii.gz` | `lionz -d ./data/psma -m psma` |
 
-### Messy Data?
+For a batch, add one folder per case and keep each tracer in its own directory. [Starting with DICOM?](docs/usage.md#dicom)
 
-Use the **lion-mcp** server with Claude Code or Codex to organize chaotic DICOM/NIfTI dumps. See [lion-mcp/README.md](lion-mcp/README.md).
+### Check your first result
 
-## CLI Usage
+For a single scan, look for `Subjects queued: 1`. Open the new `lionz-<timestamp>` folder inside `case-20`.
 
-```bash
-# Basic
-lionz -d /path/to/data -m fdg
+- **Mask** · Load `segmentations/PT_scan_tumor_seg.nii.gz` over the original PET scan. An empty prediction is saved as `case-20_no_tumor_seg.nii.gz`.
+- **Measurements** · Open `stats/case-20_metrics.csv` for predicted tumor volume in cm³ and mean PET intensity. Check the [intensity units](docs/usage.md#measurements) before interpreting the values.
 
-# With SUV threshold
-lionz -d /path/to/data -m fdg -t 2.5
+Add `-g` to save a rotating preview alongside the mask. LION is for research use. Review predictions against the source images.
 
-# Generate MIP preview
-lionz -d /path/to/data -m fdg -g
+## Compare FDG and PSMA predictions
 
-# Parallel processing (multiple subjects)
-lionz -d /path/to/data -m fdg -p 4
+**One person. Two tracers.** The coral masks show where LION predicted tumor on each PET scan. The difference in predicted volume between FDG and PSMA does not measure progression.
 
-# All options
-lionz -d /path/to/data -m fdg -t 2.5 -g -p 4
-```
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="Images/paired.jpg">
+  <img src="Images/paired.webp" width="100%" alt="Two PET projections of the same participant. Predicted volumes are 174.2 mL on FDG and 252.0 mL on PSMA.">
+</picture>
 
-**Options:**
-| Flag | Description |
-|------|-------------|
-| `-d` | Input directory containing subject folders |
-| `-m` | Model name: `fdg` or `psma` |
-| `-t` | SUV threshold (requires SUV-calibrated input) |
-| `-g` | Generate rotational MIP GIF |
-| `-p` | Number of parallel jobs |
-| `-h` | Show help |
+[Still image](Images/paired.jpg) · [Scan credits and rendering notes](docs/film.md)
 
-## Library Usage
+## Explore LION
 
-```python
-import lionz
+| I want to… | Start here |
+| --- | --- |
+| Pick a tracer and prepare a batch | [Models and inputs](docs/usage.md#models) · [DICOM](docs/usage.md#dicom) |
+| Use LION in a pipeline | [Python API](docs/usage.md#python-api) · [Command options](docs/usage.md#command-options) |
+| Deploy or upgrade | [Docker](docs/usage.md#docker) · [Cache verified models](docs/usage.md#upgrading) · [Release notes](RELEASE_NOTES_1.1.0.md) |
+| Organize scans with an agent | [LION MCP server](lion-mcp/README.md) |
 
-# From file path
-result = lionz.lion('/path/to/PT_scan.nii.gz', 'fdg')
+## Citations
 
-# From SimpleITK image
-import SimpleITK as sitk
-img = sitk.ReadImage('/path/to/PT_scan.nii.gz')
-seg = lionz.lion(img, 'fdg')  # Returns SimpleITK.Image
+Please cite the paper and record the software version and tracer model you used.
 
-# From numpy array
-import numpy as np
-array = np.load('pet_data.npy')
-spacing = (2.0, 2.0, 2.0)
-seg = lionz.lion((array, spacing), 'fdg')  # Returns np.ndarray
+| What you used | Reference |
+| --- | --- |
+| **LION** | Pires M, Gutschmayer S, Bergalla E et al. [Fully Automated Segmentation of [¹⁸F]FDG and [⁶⁸Ga]/[¹⁸F]PSMA PET/CT Images via Data-Centric Deep Learning](https://doi.org/10.2967/jnumed.126.272852). *Journal of Nuclear Medicine* **67**, 1843–1852 (2026). |
+| **Software** | [LION 1.1.0](https://github.com/ENHANCE-PET/LION/releases/tag/lionz-v.1.1.0) · [Zenodo software archive](https://doi.org/10.5281/zenodo.8354899) |
+| **nnU-Net** | Isensee F et al. [nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation](https://doi.org/10.1038/s41592-020-01008-z). *Nature Methods* **18**, 203–211 (2021). |
 
-# With options
-result = lionz.lion(
-    '/path/to/PT_scan.nii.gz',
-    'fdg',
-    output_dir='/path/to/output',
-    accelerator='mps',  # 'cpu', 'cuda', or 'mps'
-    threshold=2.5
-)
-```
+## Community
 
-**Important:** Wrap in `if __name__ == '__main__':` to avoid multiprocessing issues:
+LION started with the [Quantitative Imaging and Medical Physics (QIMP) team](https://mpbmt.meduniwien.ac.at/en/about-us/research-groups/quantitative-imaging-and-medical-physics-team/) at the Medical University of Vienna. Today, [DIGITX](https://thedigitxlab.com/) at LMU Munich develops and maintains LION. The project is part of [ENHANCE.PET](https://enhance.pet/), an open-source initiative.
 
-```python
-import lionz
-
-if __name__ == '__main__':
-    lionz.lion('/path/to/PT_scan.nii.gz', 'fdg')
-```
-
-## Models
-
-| Tracer | Model | Training Data | Status |
-|--------|-------|---------------|--------|
-| FDG | `fdg` | 5,235 patients | Stable |
-| PSMA | `psma` | 2,046 patients | Stable |
-
-## Output Structure
-
-```
-patient_001/
-├── PT_scan.nii.gz                    # Original PET input
-└── lionz-2024-01-15-10-30-00/
-    ├── segmentations/
-    │   ├── PT_scan_tumor_seg.nii.gz  # Tumor mask
-    │   └── patient_001_rotational_mip.gif  # If -g flag used
-    └── stats/
-        └── patient_001_metrics.csv   # Volume, SUV metrics
-```
-
-## Platform Support
-
-| Platform | Accelerator | Status |
-|----------|-------------|--------|
-| Linux | CUDA | Fully supported |
-| Linux | CPU | Supported (slower) |
-| macOS (Apple Silicon) | MPS | Fully supported |
-| macOS (Intel) | CPU | Supported (slower) |
-| Windows | CUDA | Fully supported |
-| Windows | CPU | Supported (slower) |
-
-## For AI Agents
-
-LION provides an MCP server for organizing messy medical imaging data. Install and configure:
-
-```bash
-cd lion-mcp && pip install -e .
-```
-
-Add to `.mcp.json`:
-```json
-{
-  "lion-mcp": {
-    "type": "stdio",
-    "command": ".venv/bin/lion-mcp"
-  }
-}
-```
-
-**Available MCP tools:**
-- `scan_directory` - Scan for DICOM/NIfTI files, extract metadata
-- `read_dicom_header` - Read full DICOM tags
-- `organize_for_lion` - Reorganize files into LION structure
-- `validate_structure` - Check if directory is LION-ready
-- `get_lion_requirements` - Get structure documentation
-
-## Telemetry
-
-LION collects anonymous usage statistics to help us understand how the tool is used and prioritize development. This is completely optional.
-
-**What we collect:** version, model used, platform, accelerator type, number of subjects, success/failure
-
-**What we DON'T collect:** file paths, patient data, IP addresses, any identifiable information
-
-**Opt-out:**
-```bash
-export LIONZ_TELEMETRY=0
-```
-
-## Citation
-
-```
-DOI: 10.5281/zenodo.12626789
-```
-
-## License
-
-Apache 2.0. 
+If a run needs attention, try the [FAQ](docs/usage.md#faq) or [open an issue](https://github.com/ENHANCE-PET/LION/issues). Please leave patient details out of public reports.
 
 ## Contributors
 
-- [Lalith Kumar Shiyam Sundar](https://github.com/LalithShiyam)
-- [Manuel Pires](https://github.com/mprires)
-- [Sebastian Gutschmayer](https://github.com/Keyn34)
+[Lalith Kumar Shiyam Sundar](https://github.com/LalithShiyam) · [Manuel Pires](https://github.com/mprires) · [Sebastian Gutschmayer](https://github.com/Keyn34) · [All contributors](https://github.com/ENHANCE-PET/LION/graphs/contributors)
 
-Part of the [ENHANCE.PET](https://enhance.pet) initiative.
+---
+
+Welcome to the pride. [Back to the first run](#install-with-python)
