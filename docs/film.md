@@ -2,7 +2,7 @@
 
 # One person. Two tracers.
 
-[Watch the 42-second film](../Images/LION.mp4) · [View the paired projections](../Images/paired.jpg)
+[Watch the 42-second film](https://github.com/user-attachments/assets/70caf777-72e0-444d-8928-2e3c36769ffd) · [View the paired projections](../Images/paired.jpg)
 
 The film follows one participant from [DEEP-PSMA](https://doi.org/10.5281/zenodo.15281784), case `train_0020`. Each scan was processed independently with its matching LION 1.1.0 model. The two scans illustrate differences in tracer uptake. Their predicted volumes cannot establish progression, treatment response or segmentation accuracy.
 
